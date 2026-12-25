@@ -1,7 +1,7 @@
 import { temaMemoryInicial } from "../main";
 import { gameOca } from "./laOca/laOca";
 import { gameMemory } from "./memory/memory";
-import { gameTresEnRaya, initializationCells, printTresEnRaya } from "./tresEnRaya/tresEnRaya";
+import { gameTresEnRaya, initializationCells, printTresEnRaya, printTresEnRayaTable } from "./tresEnRaya/tresEnRaya";
 
 export function selectOrReturnGame() { // Entrar en el juego al pulsar en la pantalla principal
   let tresEnRayaClickAJugar = document.getElementById("tresEnRayaSelect");
@@ -9,7 +9,7 @@ export function selectOrReturnGame() { // Entrar en el juego al pulsar en la pan
     document.getElementById("tresEnRaya").style.display = "flex";
     document.getElementById("divNav").style.display = "none";
     printTresEnRayaTable();
-    //initializationCells();
+    initializationCells();
   });
 
   let laOcaClickAJugar = document.getElementById("laOcaSelect");
@@ -29,13 +29,13 @@ export function selectOrReturnGame() { // Entrar en el juego al pulsar en la pan
   tresEnRayaClickOtroJuego.addEventListener('click', () => {
     document.getElementById("tresEnRaya").style.display = "none";
     document.getElementById("divNav").style.display = "flex";
-    //gameTresEnRaya();
   });
 
   let laOcaClickOtroJuego = document.getElementById("laOcaReturnToNav");
   laOcaClickOtroJuego.addEventListener('click', () => {
     document.getElementById("laOca").style.display = "none";
     document.getElementById("divNav").style.display = "flex";
+    document.getElementById("buttonPlayersContainer").remove();
     gameOca();
   });
 

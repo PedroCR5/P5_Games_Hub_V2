@@ -46,7 +46,6 @@ export function lanzarModalOca(ganador) {
   const modalButton = document.getElementById("laOcaModalButton");
   modalButton.addEventListener('click', function () {//Quito el modal al pulsar el button y reseteo la Oca
     modalOn.style.display = "none";
-    //document.getElementById("selectorJugadores").style.display = "flex";
     gameOca();
   });
 

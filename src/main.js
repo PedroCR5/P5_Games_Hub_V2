@@ -27,10 +27,13 @@ selectOrReturnGame();// Click para seleccionar el juego, click para volver a la 
 
 //!Notas Técnicas
 /* 
- Al salir para cambiar de juego y entrar, no resetea el tres en raya
+ //Al salir para cambiar de juego y entrar, no resetea el tres en raya
  
  En lugar de los alerts del sistema deberías manejar modales propios para interactuar con los usuarios.
- Pintar todos los ganadores con nº de victoria
+ Pintar todos los ganadores con nº de victoria en: 
+          //tres en raya, 
+          oca, 
+          memory
 //Tengo la estructura del modal hecha, me falta style, display none, colocarlo, y funciones de dispararlo.
 //Tres en raya
 //Pintar la cuenta de partidas ganadas.
@@ -44,14 +47,17 @@ selectOrReturnGame();// Click para seleccionar el juego, click para volver a la 
 //En el local storage se guarda solamente quien ganó la última vez, no se lleva estadística de las veces que ganó cada uno de los jugadores
 //Al salir y entrar en el juego me añade un reset mas.
 
-
 Juego de la Oca:
+//Al entrar y salir pone cada vez más botones
 Solo gana el jugador 1 
 //en el alert, que además tengo que quitar.
 Tampoco termina y solo guarda en el Local Storage al que gane la primera partida.
 //Al ganar uno de los jugadores y no finalizar la partida, el ganador comienza a ir hacia atrás en cada jugada.
-Da siempre que gana el jugador 1 aunque gane cualquier otro. Ya que tienes fichas de colores, deberías identificar los dados y el ganador con el color correspondiente.
+Da siempre que gana el jugador 1 aunque gane cualquier otro. 
+//Ya que tienes fichas de colores, deberías identificar los dados 
+y el ganador con el color correspondiente.
 Un solo jugador en la carcel no sale.
+Un jugador no sale del laberinto nunca. Línea 309 de laOca
 
 //¿Por qué el tablero es clicable?
 //Tampoco hay cómo reiniciar el juego. Debo volver al inicio y seleccionar nuevamente el Juego de la Oca

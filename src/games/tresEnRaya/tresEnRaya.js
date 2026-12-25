@@ -1,7 +1,7 @@
 import { pintarGanadoresTresEnRaya } from '../checkWinners';
 import './tresEnRaya.css';
 
-export function printTresEnRayaTable() {// Función para pintar el tablero del tres en  raya
+export function printTresEnRayaTable() {// Función para pintar el tablero del tres en raya.
   const tresEnRayaTable = document.querySelector(`#tresEnRayaTable`);
   tresEnRayaTable.innerHTML = "";
 
@@ -20,10 +20,8 @@ export function printTresEnRayaTable() {// Función para pintar el tablero del t
   }
 };
 
-export const printTresEnRaya = () => {//Pintar todo el 3 en raya
+export const printTresEnRaya = () => {//Pintar todo el 3 en raya,
   printTresEnRayaTable();
-  // Indicar el último ganador del juego.
-  //pintarGanadoresTresEnRaya();
   // Pintar los dos jugadores
   const tresEnRayaPlayersDiv = document.querySelector(`#tresEnRayaPlayers`);
   tresEnRayaPlayersDiv.innerHTML = "";
@@ -55,7 +53,6 @@ export function initializationCells() {//Inicializar casillas
       player = clickCasillaCheck(cell, player);
     });
   });
-  //pintarGanadoresTresEnRaya();
 };
 
 export function clickResetTresEnRaya() {// Función para resetear el tres en raya
@@ -64,7 +61,6 @@ export function clickResetTresEnRaya() {// Función para resetear el tres en ray
   resetTresEnRaya.addEventListener('click', () => {
     printTresEnRayaTable();
     initializationCells();
-    //pintarGanadoresTresEnRaya();
   });
 };
 
@@ -108,10 +104,6 @@ export function clickCasillaCheck(cell, player) {// Al hacer click se pone círc
         localStorage.setItem("ultimoGanadorTresEnRaya", "Jugador 1");
         localStorage.setItem("partidasGanadastresEnRayaJugador1", partidasGanadasJugador1.toString());
         pintarGanadoresTresEnRaya();
-        // Ponemos el último ganador en el juego
-
-        /*  const ultGanador3EnRaya = document.getElementById("ultimoGanadortresEnRaya");
-         ultGanador3EnRaya.innerHTML = "El último ganador ha sido el Jugador 1"; */
       }, 500);
 
       setTimeout(() => {//Reseteamos el 3 en raya después de la partida

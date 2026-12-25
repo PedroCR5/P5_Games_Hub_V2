@@ -121,8 +121,8 @@
   background-color: green;
 }
 #ficha4 {
-  border: 5px darkorange solid;
-  background-color: yellow;
+  border: 5px black solid;
+  background-color: grey;
 }
 
 .numberPlayersLaOca {
@@ -137,7 +137,27 @@
 #textPlayersContainer {
   font-size: xx-large;
 }
-
-#1Dice {
+#Name1 {
   color: blue;
+}
+#Name2 {
+  color: red;
+}
+#Name3 {
+  color: green;
+}
+#Name4 {
+  color: grey;
+}
+#Dice1 {
+  background-color: blue;
+}
+#Dice2 {
+  background-color: red;
+}
+#Dice3 {
+  background-color: green;
+}
+#Dice4 {
+  background-color: grey;
 }

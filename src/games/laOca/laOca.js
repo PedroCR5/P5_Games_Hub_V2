@@ -124,13 +124,13 @@ export function createPlayerToPlay(numberPlayersIs) {
     playersList.append(playerLi);
 
     const playerName = document.createElement("p");
-    playerName.id = `${i + 1}Name`;
+    playerName.id = `Name${i + 1}`;
     playerName.className = `jugadorName`;
     playerName.textContent = `Jugador ${i + 1}`;
     playerLi.append(playerName);
 
     const playerDice = document.createElement("button");
-    playerDice.id = `${i + 1}Dice`;
+    playerDice.id = `Dice${i + 1}`;
     playerDice.className = `jugadorDice`;
     playerLi.append(playerDice);
 
@@ -180,19 +180,15 @@ export function moverFichaJugador(n, position, numeroAleatorio) {
   if (newPosition == 63) {
     if (n = 1) {
       lanzarModalOca(1);
-      // alert("Ha ganado el Jugador 1");
       localStorage.setItem("ganadorOca", "Jugador 1");
     } else if (n = 2) {
       lanzarModalOca(2);
-      //alert("Ha ganado el Jugador 2");
       localStorage.setItem("ganadorOca", "Jugador 2");
     } else if (n = 3) {
       lanzarModalOca(3);
-      //            alert("Ha ganado el Jugador 3");
       localStorage.setItem("ganadorOca", "Jugador 3");
     } else if (n = 4) {
       lanzarModalOca(4);
-      //alert("Ha ganado el Jugador 4");
       localStorage.setItem("ganadorOca", "Jugador 4");
     }
   }
@@ -267,7 +263,7 @@ export function gameOca() {
 
       createPlayerToPlay(numberPlayersIs);
 
-      let playersCurrentDice = document.getElementById("1Dice");
+      let playersCurrentDice = document.getElementById("Dice1");
       playersCurrentDice.className = "jugadorDice jugadorDiceCurrent";
 
       const playersDice = document.querySelectorAll('.jugadorDice');
@@ -280,7 +276,7 @@ export function gameOca() {
           diceValue.textContent = `Te ha salido un ${numeroAleatorio}`;
 
           //Ver quien tiene el turno y mover su ficha, además comprobamos que no tiene que esperar turnos sin jugar
-          if ((dice.id == "1Dice") && (clavePlayerCurrent == "jugador1")) {
+          if ((dice.id == "Dice1") && (clavePlayerCurrent == "jugador1")) {
             if (lostTurnPlayers.player1 == 0) {
               positionPlayer1 = parseInt(positionPlayer1) + parseInt(numeroAleatorio);
               positionPlayer1 = moverFichaJugador(1, positionPlayer1, numeroAleatorio);
@@ -296,28 +292,29 @@ export function gameOca() {
               if (positionPlayer1 == 8 || positionPlayer1 == 12 || positionPlayer1 == 13 || positionPlayer1 == 5 || positionPlayer1 == 17 || positionPlayer1 == 22 || positionPlayer1 == 28 || positionPlayer1 == 48 || positionPlayer1 == 34 || positionPlayer1 == 40 || positionPlayer1 == 46 || positionPlayer1 == 51 || positionPlayer1 == 26 || positionPlayer1 == 60) {
                 clavePlayerCurrent = "jugador1";
               } else {
-                let playersCurrentDice1 = document.getElementById("1Dice");
+                let playersCurrentDice1 = document.getElementById("Dice1");
                 playersCurrentDice1.className = "jugadorDice";
                 if (playersDice.length > 1) {
                   clavePlayerCurrent = "jugador2";
-                  let playersCurrentDice2 = document.getElementById("2Dice");
+                  let playersCurrentDice2 = document.getElementById("Dice2");
                   playersCurrentDice2.className = "jugadorDiceCurrent";
                 } else {
                   clavePlayerCurrent = "jugador1";
-                  let playersCurrentDice1 = document.getElementById("1Dice");
+                  let playersCurrentDice1 = document.getElementById("Dice1");
                   playersCurrentDice1.className = "jugadorDiceCurrent";
                 }
               };
             } else {
               lostTurnPlayers.player1--;
+              //! aquí es donde tengo que poner algo de si hay solo un jugador no saltar al 2
               clavePlayerCurrent = "jugador2";
-              let playersCurrentDice2 = document.getElementById("2Dice");
+              let playersCurrentDice2 = document.getElementById("Dice2");
               playersCurrentDice2.className = "jugadorDiceCurrent";
-              let playersCurrentDice1 = document.getElementById("1Dice");
+              let playersCurrentDice1 = document.getElementById("Dice1");
               playersCurrentDice1.className = "jugadorDice";
               return;
             }
-          } else if ((dice.id == "2Dice") && (clavePlayerCurrent == "jugador2")) {
+          } else if ((dice.id == "Dice2") && (clavePlayerCurrent == "jugador2")) {
             if (lostTurnPlayers.player2 == 0) {
               positionPlayer2 = parseInt(positionPlayer2) + parseInt(numeroAleatorio);
               positionPlayer2 = moverFichaJugador(2, positionPlayer2, numeroAleatorio);
@@ -335,32 +332,32 @@ export function gameOca() {
               } else {
                 if (playersDice.length > 2) {
                   clavePlayerCurrent = "jugador3";
-                  let playersCurrentDice3 = document.getElementById("3Dice");
+                  let playersCurrentDice3 = document.getElementById("Dice3");
                   playersCurrentDice3.className = "jugadorDiceCurrent";
                 } else {
                   clavePlayerCurrent = "jugador1";
-                  let playersCurrentDice1 = document.getElementById("1Dice");
+                  let playersCurrentDice1 = document.getElementById("Dice1");
                   playersCurrentDice1.className = "jugadorDiceCurrent";
                 }
-                let playersCurrentDice2 = document.getElementById("2Dice");
+                let playersCurrentDice2 = document.getElementById("Dice2");
                 playersCurrentDice2.className = "jugadorDice";
               };
             } else {
               lostTurnPlayers.player2--;
               if (playersDice.length > 2) {
                 clavePlayerCurrent = "jugador3";
-                let playersCurrentDice3 = document.getElementById("3Dice");
+                let playersCurrentDice3 = document.getElementById("Dice3");
                 playersCurrentDice3.className = "jugadorDiceCurrent";
               } else {
                 clavePlayerCurrent = "jugador1";
-                let playersCurrentDice1 = document.getElementById("1Dice");
+                let playersCurrentDice1 = document.getElementById("Dice1");
                 playersCurrentDice1.className = "jugadorDiceCurrent";
               }
-              let playersCurrentDice2 = document.getElementById("2Dice");
+              let playersCurrentDice2 = document.getElementById("Dice2");
               playersCurrentDice2.className = "jugadorDice";
               return;
             }
-          } else if ((dice.id == "3Dice") && (clavePlayerCurrent == "jugador3")) {
+          } else if ((dice.id == "Dice3") && (clavePlayerCurrent == "jugador3")) {
             if (lostTurnPlayers.player3 == 0) {
               positionPlayer3 = parseInt(positionPlayer3) + parseInt(numeroAleatorio);
               positionPlayer3 = moverFichaJugador(3, positionPlayer3, numeroAleatorio);
@@ -378,33 +375,33 @@ export function gameOca() {
               } else {
                 if (playersDice.length == 4) {
                   clavePlayerCurrent = "jugador4";
-                  let playersCurrentDice4 = document.getElementById("4Dice");
+                  let playersCurrentDice4 = document.getElementById("Dice4");
                   playersCurrentDice4.className = "jugadorDiceCurrent";
                 } else {
                   clavePlayerCurrent = "jugador1";
-                  let playersCurrentDice1 = document.getElementById("1Dice");
+                  let playersCurrentDice1 = document.getElementById("Dice1");
                   playersCurrentDice1.className = "jugadorDiceCurrent";
                 }
-                let playersCurrentDice3 = document.getElementById("3Dice");
+                let playersCurrentDice3 = document.getElementById("Dice3");
                 playersCurrentDice3.className = "jugadorDice";
               };
             } else {
               lostTurnPlayers.player3--;
               if (playersDice.length == 4) {
                 clavePlayerCurrent = "jugador4";
-                let playersCurrentDice4 = document.getElementById("4Dice");
+                let playersCurrentDice4 = document.getElementById("Dice4");
                 playersCurrentDice4.className = "jugadorDiceCurrent";
               } else {
                 clavePlayerCurrent = "jugador1";
-                let playersCurrentDice1 = document.getElementById("1Dice");
+                let playersCurrentDice1 = document.getElementById("Dice1");
                 playersCurrentDice1.className = "jugadorDiceCurrent";
               }
-              let playersCurrentDice3 = document.getElementById("3Dice");
+              let playersCurrentDice3 = document.getElementById("Dice3");
               playersCurrentDice3.className = "jugadorDice";
               return;
             }
           }
-          else if ((dice.id == "4Dice") && (clavePlayerCurrent == "jugador4")) {
+          else if ((dice.id == "Dice4") && (clavePlayerCurrent == "jugador4")) {
             if (lostTurnPlayers.player4 == 0) {
               positionPlayer4 = parseInt(positionPlayer4) + parseInt(numeroAleatorio);
               positionPlayer4 = moverFichaJugador(4, positionPlayer4, numeroAleatorio);
@@ -421,17 +418,17 @@ export function gameOca() {
                 clavePlayerCurrent = "jugador4";
               } else {
                 clavePlayerCurrent = "jugador1";
-                let playersCurrentDice1 = document.getElementById("1Dice");
+                let playersCurrentDice1 = document.getElementById("Dice1");
                 playersCurrentDice1.className = "jugadorDiceCurrent";
-                let playersCurrentDice4 = document.getElementById("4Dice");
+                let playersCurrentDice4 = document.getElementById("Dice4");
                 playersCurrentDice4.className = "jugadorDice";
               };
             } else {
               lostTurnPlayers.player4--;
               clavePlayerCurrent = "jugador1";
-              let playersCurrentDice1 = document.getElementById("1Dice");
+              let playersCurrentDice1 = document.getElementById("Dice1");
               playersCurrentDice1.className = "jugadorDiceCurrent";
-              let playersCurrentDice4 = document.getElementById("4Dice");
+              let playersCurrentDice4 = document.getElementById("Dice4");
               playersCurrentDice4.className = "jugadorDice";
               return
             }
