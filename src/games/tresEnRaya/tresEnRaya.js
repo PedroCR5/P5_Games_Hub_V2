@@ -109,16 +109,7 @@ export function clickCasillaCheck(cell, player) {// Al hacer click se pone círc
         localStorage.setItem("partidasGanadastresEnRayaJugador1", partidasGanadasJugador1.toString());
         pintarGanadoresTresEnRaya();
         // Ponemos el último ganador en el juego
-        /*         let anteriorGanadortresEnRaya = localStorage.getItem("ultimoGanadorTresEnRaya");// Recupero el último ganador para ponerlo debajo del tablero
-          let partidasGanadastresEnRayaJugador1 = localStorage.getItem("partidasGanadastresEnRayaJugador1") || 0;
-          let partidasGanadastresEnRayaJugador2 = localStorage.getItem("partidasGanadastresEnRayaJugador2") || 0;
-          console.log(partidasGanadastresEnRayaJugador1);
-          console.log(partidasGanadastresEnRayaJugador2);
-        
-          if (anteriorGanadortresEnRaya != null) {
-            let checkAnteriorGanadortresEnRaya = document.getElementById("ultimoGanadortresEnRaya");
-            checkAnteriorGanadortresEnRaya.innerHTML = `El último ganador ha sido el ${anteriorGanadortresEnRaya}.<br><br> El JUGADOR 1 ha ganado ${partidasGanadastresEnRayaJugador1} veces <br>y el JUGADOR 2 ha ganado ${partidasGanadastresEnRayaJugador2} veces.`;
-          }; */
+
         /*  const ultGanador3EnRaya = document.getElementById("ultimoGanadortresEnRaya");
          ultGanador3EnRaya.innerHTML = "El último ganador ha sido el Jugador 1"; */
       }, 500);
