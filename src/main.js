@@ -49,15 +49,18 @@ selectOrReturnGame();// Click para seleccionar el juego, click para volver a la 
 
 Juego de la Oca:
 //Al entrar y salir pone cada vez más botones
-Solo gana el jugador 1 
+//Solo gana el jugador 1 
 //en el alert, que además tengo que quitar.
-Tampoco termina y solo guarda en el Local Storage al que gane la primera partida.
+//Tampoco termina 
+y solo guarda en el Local Storage al que gane la primera partida.
 //Al ganar uno de los jugadores y no finalizar la partida, el ganador comienza a ir hacia atrás en cada jugada.
-Da siempre que gana el jugador 1 aunque gane cualquier otro. 
+//Da siempre que gana el jugador 1 aunque gane cualquier otro. 
 //Ya que tienes fichas de colores, deberías identificar los dados 
 y el ganador con el color correspondiente.
-Un solo jugador en la carcel no sale.
-Un jugador no sale del laberinto nunca. Línea 309 de laOca
+//Aparece ``Antes de empezar, elige el número de jugadores varias veces`` cada vez que se gana?
+//reserear no quita la selección de jugadores y aparecen cada vez mas
+//Un solo jugador en la carcel no sale.
+//Un jugador no sale del laberinto nunca. Línea 309 de laOca
 
 //¿Por qué el tablero es clicable?
 //Tampoco hay cómo reiniciar el juego. Debo volver al inicio y seleccionar nuevamente el Juego de la Oca

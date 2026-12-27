@@ -8,7 +8,6 @@ export let positionPlayer3 = "1";
 export let positionPlayer4 = "1";
 export let clavePlayerCurrent = "jugador1";
 export let numberPlayersLaOca = null;
-console.log(numberPlayersLaOca);
 
 export const casillasOcaTablero = [
   { id: 1, tipo: "inicio" },
@@ -154,6 +153,7 @@ export function createPlayerToPlay(numberPlayersIs) {
 }
 
 export function moverFichaJugador(n, position, numeroAleatorio) {
+
   const casillaAnterior = parseInt(position) - parseInt(numeroAleatorio);
   const parentDivA = document.getElementById(casillaAnterior);
   const childDivA = document.getElementById(`ficha${n}`);
@@ -177,17 +177,17 @@ export function moverFichaJugador(n, position, numeroAleatorio) {
   ficha.className = "fichaJugador";
   casillaNewPosition.append(ficha);
 
-  if (newPosition == 63) {
-    if (n = 1) {
+  if (newPosition == 63) {//Vemos si alguien ya ha ganado.
+    if (n == 1) {
       lanzarModalOca(1);
       localStorage.setItem("ganadorOca", "Jugador 1");
-    } else if (n = 2) {
+    } else if (n == 2) {
       lanzarModalOca(2);
       localStorage.setItem("ganadorOca", "Jugador 2");
-    } else if (n = 3) {
+    } else if (n == 3) {
       lanzarModalOca(3);
       localStorage.setItem("ganadorOca", "Jugador 3");
-    } else if (n = 4) {
+    } else if (n == 4) {
       lanzarModalOca(4);
       localStorage.setItem("ganadorOca", "Jugador 4");
     }
@@ -197,6 +197,9 @@ export function moverFichaJugador(n, position, numeroAleatorio) {
 
 export function elegirNumeroJugadoresOca() {
   const containerVolverAndTitle = document.getElementById("containerVolverAndTitle");
+  if (document.getElementById("buttonPlayersContainer")) {//Si está creado el contenedor de selección de núimero de jugadores, lo borro.
+    document.getElementById("buttonPlayersContainer").remove();
+  }
   const buttonPlayersContainer = document.createElement("div");
   buttonPlayersContainer.id = `buttonPlayersContainer`;
   containerVolverAndTitle.after(buttonPlayersContainer);
@@ -229,10 +232,8 @@ export function gameOca() {
   };
 
   printOca();
-  console.log("antes");
 
   elegirNumeroJugadoresOca();
-  console.log("despues");
 
   let numberPlayersIs = "0";
   let allPlayersLaOca = { players: "0" };
@@ -262,6 +263,7 @@ export function gameOca() {
       };
 
       createPlayerToPlay(numberPlayersIs);
+      document.getElementById("textPlayersContainer").textContent = "";//Borramos el texto de elegir jugadores
 
       let playersCurrentDice = document.getElementById("Dice1");
       playersCurrentDice.className = "jugadorDice jugadorDiceCurrent";
@@ -306,12 +308,13 @@ export function gameOca() {
               };
             } else {
               lostTurnPlayers.player1--;
-              //! aquí es donde tengo que poner algo de si hay solo un jugador no saltar al 2
-              clavePlayerCurrent = "jugador2";
-              let playersCurrentDice2 = document.getElementById("Dice2");
-              playersCurrentDice2.className = "jugadorDiceCurrent";
-              let playersCurrentDice1 = document.getElementById("Dice1");
-              playersCurrentDice1.className = "jugadorDice";
+              if (numberPlayersIs != 1) {//Cuando solo es un jugador no pasamos al 2.
+                clavePlayerCurrent = "jugador2";
+                let playersCurrentDice2 = document.getElementById("Dice2");
+                playersCurrentDice2.className = "jugadorDiceCurrent";
+                let playersCurrentDice1 = document.getElementById("Dice1");
+                playersCurrentDice1.className = "jugadorDice";
+              }
               return;
             }
           } else if ((dice.id == "Dice2") && (clavePlayerCurrent == "jugador2")) {
@@ -444,7 +447,6 @@ export function clickResetLaOca() {// Función para resetear la oca
   const resetLaOca = document.querySelector(`#laOcaReset`);
 
   resetLaOca.addEventListener('click', () => {
-    console.log("voy a resetear La Oca");
     gameOca();
   });
 };
