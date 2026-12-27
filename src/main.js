@@ -52,7 +52,7 @@ Juego de la Oca:
 //Solo gana el jugador 1 
 //en el alert, que además tengo que quitar.
 //Tampoco termina 
-y solo guarda en el Local Storage al que gane la primera partida.
+y solo guarda en el Local Storage al que gane la primera partida. Estoy en el modal línea 52
 //Al ganar uno de los jugadores y no finalizar la partida, el ganador comienza a ir hacia atrás en cada jugada.
 //Da siempre que gana el jugador 1 aunque gane cualquier otro. 
 //Ya que tienes fichas de colores, deberías identificar los dados 

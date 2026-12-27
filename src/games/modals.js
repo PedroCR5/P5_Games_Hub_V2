@@ -56,11 +56,23 @@ export function lanzarModalOca(ganador) {
     localStorage.setItem("ultimoGanadorLaOca", "Jugador 1");
     localStorage.setItem("partidasGanadasLaOcaJugador1", partidasGanadasLaOcaJugador1.toString());
   }
-  if (ganador == "Jugador 2") {
+  else if (ganador == "Jugador 2") {
     let partidasGanadasLaOcaJugador2 = parseInt(localStorage.getItem("partidasGanadasLaOcaJugador2"), 10) || 0;
     partidasGanadasLaOcaJugador2++;
     localStorage.setItem("ultimoGanadorLaOca", "Jugador 2");
     localStorage.setItem("partidasGanadasLaOcaJugador2", partidasGanadasLaOcaJugador2.toString());
+  }
+  else if (ganador == "Jugador 3") {
+    let partidasGanadasLaOcaJugador3 = parseInt(localStorage.getItem("partidasGanadasLaOcaJugador3"), 10) || 0;
+    partidasGanadasLaOcaJugador3++;
+    localStorage.setItem("ultimoGanadorLaOca", "Jugador 3");
+    localStorage.setItem("partidasGanadasLaOcaJugador3", partidasGanadasLaOcaJugador3.toString());
+  }
+  else if (ganador == "Jugador 4") {
+    let partidasGanadasLaOcaJugador4 = parseInt(localStorage.getItem("partidasGanadasLaOcaJugador4"), 10) || 0;
+    partidasGanadasLaOcaJugador4++;
+    localStorage.setItem("ultimoGanadorLaOca", "Jugador 4");
+    localStorage.setItem("partidasGanadasLaOcaJugador4", partidasGanadasLaOcaJugador4.toString());
   }
 }
 

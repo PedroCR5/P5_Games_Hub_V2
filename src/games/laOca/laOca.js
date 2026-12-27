@@ -105,7 +105,6 @@ export const printOca = () => {// Pinto el tablero
   const laOcaReset = document.querySelector(`#laOcaReset`);;
   laOcaReset.innerHTML = "";
   laOcaReset.textContent = "Resetea la partida aquí";
-  //document.getElementById("selectorJugadores").style.display = "flex";
 };
 
 export function createPlayerToPlay(numberPlayersIs) {
@@ -176,20 +175,21 @@ export function moverFichaJugador(n, position, numeroAleatorio) {
   ficha.id = `ficha${n}`;
   ficha.className = "fichaJugador";
   casillaNewPosition.append(ficha);
-
+  console.log(`ganadorOca`);
+  console.log(localStorage);
   if (newPosition == 63) {//Vemos si alguien ya ha ganado.
     if (n == 1) {
       lanzarModalOca(1);
-      localStorage.setItem("ganadorOca", "Jugador 1");
+      //localStorage.setItem("ultimoGanadorOca", "Jugador 1");
     } else if (n == 2) {
       lanzarModalOca(2);
-      localStorage.setItem("ganadorOca", "Jugador 2");
+      //localStorage.setItem("ultimoGanadorOca", "Jugador 2");
     } else if (n == 3) {
       lanzarModalOca(3);
-      localStorage.setItem("ganadorOca", "Jugador 3");
+      //localStorage.setItem("ultimoGanadorOca", "Jugador 3");
     } else if (n == 4) {
       lanzarModalOca(4);
-      localStorage.setItem("ganadorOca", "Jugador 4");
+      //localStorage.setItem("ultimoGanadorOca", "Jugador 4");
     }
   }
   return newPosition;
